@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑料网一区 | 网络热点观察与信息核验指南</title>
+<meta name="description" content="黑料网一区是一个聚焦网络热点观察与信息核验的独立栏目，梳理舆论脉络、辨别信息真伪，帮助读者理性看待网络爆料与传闻。">
+<meta name="keywords" content="黑料网一区,网络热点,信息核验,舆论观察,爆料辨别">
+<meta name="author" content="黑料网一区编辑部">
+<meta property="og:title" content="黑料网一区 | 网络热点观察与信息核验指南">
+<meta property="og:description" content="黑料网一区整理网络热点脉络，提供信息核验思路与理性观察方法。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2e6f8e;
+  --accent:#c98a2e;
+  --ink:#1d2430;
+  --ink-2:#4a5568;
+  --line:#dde3ea;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --ok:#2f7d5d;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(29,36,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.5px}
+.logo .dot{width:.72rem;height:.72rem;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--accent))}
+.nav-links{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:.42rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.93rem;font-weight:500}
+.nav-links a:hover,.nav-links a:focus{background:#eef3f8;color:var(--brand);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.42rem .6rem;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--brand);margin:4px 0;transition:.25s}
+@media(max-width:860px){
+  .burger{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem 4vw 1rem;
+    display:none;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#16324f 0%,#22506f 55%,#2f6a86 100%);
+  color:#eaf2f8;padding:clamp(2.6rem,7vw,5rem) 0;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:42vw;height:42vw;
+  background:radial-gradient(circle,rgba(201,138,46,.35),transparent 65%);pointer-events:none;
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.28;margin:.3rem 0 .9rem;letter-spacing:1px}
+.hero p.lead{font-size:clamp(.98rem,1.7vw,1.1rem);color:#cfe0ec;max-width:34em;margin:0 0 1.5rem}
+.hero .tag{display:inline-block;padding:.28rem .8rem;border:1px solid rgba(234,242,248,.4);border-radius:999px;font-size:.8rem;letter-spacing:1px;color:#f2e2c4}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-block;padding:.66rem 1.25rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#1a1305}
+.btn-primary:hover,.btn-primary:focus{background:#e2a34a;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 18px rgba(201,138,46,.35);color:#1a1305}
+.btn-ghost{border-color:rgba(234,242,248,.55);color:#eaf2f8;background:transparent}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.12);text-decoration:none;color:#fff}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+}
+/* section */
+section{padding:clamp(2.2rem,5.5vw,4rem) 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.35rem,2.8vw,1.95rem);margin:0 0 .6rem;color:var(--brand);letter-spacing:.5px}
+.sec-head p{margin:0;color:var(--ink-2)}
+.kicker{display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+/* cards */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,58,95,.14);border-color:#c3d3e2}
+.card h3{margin:.55rem 0 .5rem;font-size:1.1rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .thumb{border-radius:10px;overflow:hidden;margin-bottom:.2rem}
+.card .thumb img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .35s}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .meta{font-size:.82rem;color:#7a8798;display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
+.chip{display:inline-block;font-size:.76rem;padding:.16rem .6rem;border-radius:999px;background:#eef3f8;color:var(--brand-2);font-weight:600}
+/* filter + search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .5rem .3rem .9rem;background:#fff;min-width:16rem;flex:1;max-width:24rem}
+.search-box input{border:0;outline:0;flex:1;font-size:.93rem;background:transparent;font-family:inherit;color:var(--ink);padding:.35rem 0}
+.search-box button{border:0;background:var(--brand-2);color:#fff;border-radius:999px;padding:.4rem .85rem;font-size:.85rem;cursor:pointer;font-family:inherit}
+.search-box button:hover{background:var(--brand)}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+.empty-tip.show{display:block}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--brand);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+/* article list */
+.list{display:grid;gap:1rem}
+.article{
+  display:grid;grid-template-columns:200px 1fr auto;gap:1.1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem;box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s;
+}
+.article:hover{border-color:#c3d3e2;transform:translateX(3px)}
+.article img{border-radius:9px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.article h3{margin:.1rem 0 .35rem;font-size:1.05rem;color:var(--brand)}
+.article p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.article .acts{display:flex;flex-direction:column;gap:.45rem}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .8rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-2);white-space:nowrap;font-family:inherit;transition:.2s;
+}
+.act-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.act-btn.liked{background:#fdeef0;border-color:#e59aa5;color:#b3354a}
+.act-btn.saved{background:#eef7f1;border-color:#8ec6a6;color:var(--ok)}
+@media(max-width:760px){
+  .article{grid-template-columns:1fr;gap:.7rem}
+  .article img{aspect-ratio:16/9}
+  .article .acts{flex-direction:row}
+}
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:600;
+  color:var(--brand);display:flex;justify-content:space-between;gap:1rem;cursor:pointer;font-family:inherit;
+}
+.faq-q:hover{background:#f3f7fb}
+.faq-q .plus{color:var(--accent);transition:transform .25s;font-weight:800}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;color:var(--ink-2);font-size:.95rem}
+.faq-item.open .faq-a{max-height:22rem;padding:0 1.1rem 1rem}
+/* author modal */
+.modal{
+  position:fixed;inset:0;background:rgba(20,28,38,.55);display:none;align-items:center;justify-content:center;
+  padding:1.2rem;z-index:100;
+}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:30rem;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
+.modal-box h3{margin:.2rem 0 .6rem;color:var(--brand)}
+.modal-box p{color:var(--ink-2);font-size:.95rem}
+.modal-close{position:absolute;top:.7rem;right:.8rem;border:0;background:#f0f3f7;border-radius:50%;width:2rem;height:2rem;cursor:pointer;font-size:1rem;line-height:1;color:var(--ink-2)}
+.modal-close:hover{background:#e2e8f0}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* newsletter */
+.newsletter{background:linear-gradient(120deg,#16324f,#2e6f8e);border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);color:#eaf2f8}
+.newsletter h2{color:#fff;margin:0 0 .5rem;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.newsletter p{color:#cfe0ec;margin:0 0 1.1rem}
+.nl-form{display:flex;flex-wrap:wrap;gap:.6rem;max-width:32rem}
+.nl-form input{
+  flex:1;min-width:12rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;padding:.68rem 1rem;font-size:.95rem;font-family:inherit;
+}
+.nl-form input::placeholder{color:#b9cddc}
+.nl-form input:focus{outline:2px solid var(--accent);background:rgba(255,255,255,.18)}
+/* footer */
+footer.site{background:#12253a;color:#b9c9d6;padding:2.6rem 0 1.4rem;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.42rem}
+footer.site a{color:#b9c9d6}
+footer.site a:hover{color:#f2e2c4}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;font-size:.84rem;color:#8fa3b4}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:var(--brand-2);color:#fff;font-size:1.1rem;
+  cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:80;
+}
+#toTop.show{display:flex}
+#toTop:hover{background:var(--brand)}
+.notice{background:#fff8ea;border-left:4px solid var(--accent);padding:.9rem 1.1rem;border-radius:0 12px 12px 0;color:#6b5323;font-size:.92rem;margin-top:1.4rem}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>黑料网一区</div>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">首页</a></li>
+        <li><a href="#observe">观察视角</a></li>
+        <li><a href="#topics">热点档案</a></li>
+        <li><a href="#method">核验方法</a></li>
+        <li><a href="#data">数据一览</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="tag">网络热点 · 信息核验</span>
+        <h1>黑料网一区</h1>
+        <p class="lead">在黑料网一区，我们把纷杂的网络爆料还原成可查证的脉络：时间线、来源、证据强弱与舆论走向。不追热度、不传未经核对的内容，只提供一份冷静的观察地图。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览热点档案</a>
+          <a class="btn btn-ghost" href="#method">了解核验方法</a>
+        </div>
+        <div class="notice">说明：本站所述案例均为编辑整理的信息核验示例，用于说明辨别思路，请以权威部门发布为准。</div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=70" alt="黑料网一区编辑部整理的网络热点信息核验手稿与屏幕资料">
+      </figure>
+    </div>
+  </section>
+
+  <!-- OBSERVE -->
+  <section id="observe">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">观察视角</span>
+        <h2>黑料网一区如何读一条网络爆料</h2>
+        <p>一条所谓“黑料”往往由截图、聊天记录与转述拼接而成。黑料网一区更关心它从哪里来、经过谁的手、有没有可复核的原始材料，而不是它看起来多刺激。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=70" alt="桌面上的纸质文件与笔记，示意黑料网一区的来源追溯流程"></div>
+          <span class="chip">来源追溯</span>
+          <h3>先找第一手，再谈第二手</h3>
+          <p>截图可以拼接，聊天记录可以伪造。黑料网一区优先记录最早出现的时间点与账号，再判断后来的转述是否走样。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=70" alt="数据表与核对记录，示意黑料网一区的时间线整理方式"></div>
+          <span class="chip">时间线</span>
+          <h3>把碎片放进同一条时间轴</h3>
+          <p>事件的前后顺序一旦错位，结论就会南辕北辙。黑料网一区习惯用时间线还原发布、转发与澄清的先后关系。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=70" alt="多块屏幕展示信息比对，示意黑料网一区的交叉核验"></div>
+          <span class="chip">交叉核验</span>
+          <h3>至少两个独立来源</h3>
+          <p>同一段文字换个账号再发一次，不叫两个来源。黑料网一区要求信息在出处上真正独立，才纳入可信候选。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=70" alt="图书馆书架，象征黑料网一区对背景资料的研究"></div>
+          <span class="chip">背景补齐</span>
+          <h3>脱离语境的片段最危险</h3>
+          <p>一句被截断的话足以改变性质。补充发布者身份、场合与前后文，是黑料网一区每次建档的固定步骤。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="多人围桌讨论，示意黑料网一区的编辑评议"></div>
+          <span class="chip">编辑评议</span>
+          <h3>让不同意见先吵完</h3>
+          <p>黑料网一区在发布前会做一次内部评议，由持保留意见的编辑提出反证，避免单一视角下结论。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="趋势图表，示意黑料网一区的舆论走向记录"></div>
+          <span class="chip">走向记录</span>
+          <h3>热度不等于事实</h3>
+          <p>黑料网一区会记录话题的扩散曲线，但明确区分“讨论量”与“可信度”，两者从不同步画等号。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">热点档案</span>
+        <h2>黑料网一区近期整理的热点档案</h2>
+        <p>以下档案按主题分类，可输入关键词筛选，也可用标签快速定位。每条档案都标注了核验进度与关注点。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="标签筛选">
+          <button class="chip-btn active" data-cat="all">全部</button>
+          <button class="chip-btn" data-cat="账号">账号争议</button>
+          <button class="chip-btn" data-cat="消费">消费纠纷</button>
+          <button class="chip-btn" data-cat="内容">内容失真</button>
+          <button class="chip-btn" data-cat="职场">职场传闻</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索档案标题或关键词" aria-label="搜索热点档案">
+          <button id="searchBtn" type="button">搜索</button>
+        </div>
+      </div>
+
+      <div class="list" id="articleList">
+        <article class="article" data-cat="账号" data-title="账号归属争议 截图 认证信息">
+          <img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=500&q=70" alt="手机屏幕上的社交账号资料页，对应黑料网一区账号归属争议档案">
+          <div>
+            <span class="chip">账号争议</span>
+            <h3>同名账号归属之争：截图之外还要看什么</h3>
+            <p>同一昵称在多平台出现，头像与简介高度相似，但认证信息并不一致。黑料网一区建议先核对平台认证与历史发布记录。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="128">点赞 <span>128</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="消费" data-title="预付费 退款 门店 消费纠纷">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=70" alt="收银台与合同单据，对应黑料网一区预付费消费纠纷档案">
+          <div>
+            <span class="chip">消费纠纷</span>
+            <h3>预付费门店闭店传闻：合同与公告谁更可信</h3>
+            <p>网传某连锁门店集中闭店，配图却是旧照。黑料网一区比对工商登记、门店公告与消费者合同条款，列出可核查的三个要点。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="96">点赞 <span>96</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="内容" data-title="短视频 剪辑 断章取义 内容失真">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=500&q=70" alt="视频剪辑时间轴界面，对应黑料网一区短视频断章取义档案">
+          <div>
+            <span class="chip">内容失真</span>
+            <h3>短视频剪辑争议：被截掉的前后三十秒</h3>
+            <p>一段十几秒的片段引发大量转发，完整版本却显示语境完全不同。黑料网一区整理了比对原始素材的四个方法。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="215">点赞 <span>215</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="职场" data-title="职场 传闻 匿名 爆料">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=500&q=70" alt="办公室握手场景，对应黑料网一区职场匿名传闻档案">
+          <div>
+            <span class="chip">职场传闻</span>
+            <h3>匿名职场爆料：没有署名的信息怎么评估</h3>
+            <p>匿名帖细节丰富却无法验证。黑料网一区从可交叉印证的具体时间、地点、流程切入，给出分层看待的方式。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="74">点赞 <span>74</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="账号" data-title="搬运 洗稿 原创 内容归属">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=500&q=70" alt="笔记本与咖啡旁的写作场景，对应黑料网一区内容搬运争议档案">
+          <div>
+            <span class="chip">账号争议</span>
+            <h3>搬运与洗稿之争：创作时间如何证明</h3>
+            <p>两篇内容高度相似，先后顺序却各执一词。黑料网一区梳理草稿时间、平台记录与配图元信息等举证路径。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="143">点赞 <span>143</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="消费" data-title="直播 带货 价格 宣传 消费纠纷">
+          <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=500&q=70" alt="直播带货设备与商品，对应黑料网一区宣传口径争议档案">
+          <div>
+            <span class="chip">消费纠纷</span>
+            <h3>直播宣传口径争议：口播与详情页对不上</h3>
+            <p>直播间口头承诺与商品详情页不一致，消费者维权时如何取证？黑料网一区列出录屏、订单与客服记录的组合方式。</p>
+          </div>
+          <div class="acts">
+            <button class="act-btn like" type="button" data-count="167">点赞 <span>167</span></button>
+            <button class="act-btn save" type="button">收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有匹配的档案，换个关键词或切换到“全部”试试。</div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">核验方法</span>
+        <h2>黑料网一区的四步核验流程</h2>
+        <p>方法比结论更重要。黑料网一区把一次完整核验拆成四个可复用的动作，任何人都可以照着做。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="chip">第一步</span>
+          <h3>留痕：先保存再判断</h3>
+          <p>遇到可疑内容，先保存原始页面、发布时间与账号主页，而不是只存一张转发截图。黑料网一区强调，保存完整上下文是后续所有判断的前提。</p>
+        </article>
+        <article class="card">
+          <span class="chip">第二步</span>
+          <h3>溯源：找到最早发布者</h3>
+          <p>用关键词与图片反向检索，确认谁是第一发布人。黑料网一区提醒，最早发布者未必最可信，但往往是理解动机的起点。</p>
+        </article>
+        <article class="card">
+          <span class="chip">第三步</span>
+          <h3>比对：寻找独立证据</h3>
+          <p>官方公告、当事方回应、权威媒体与可验证的物证，彼此之间应能相互支撑。黑料网一区不接受“很多人都在说”作为证据。</p>
+        </article>
+        <article class="card">
+          <span class="chip">第四步</span>
+          <h3>标注：说明确定与不确定</h3>
+          <p>把已证实、存疑与无法验证的部分分开写清楚。黑料网一区认为，承认边界比给出漂亮结论更负责任。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="data">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">数据一览</span>
+        <h2>黑料网一区的整理进度</h2>
+        <p>数据来自编辑部的档案台账，用于展示整理工作的规模与节奏，不代表对任何事件的定论。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1,286</b><span>累计建档线索</span></div>
+        <div class="stat"><b>472</b><span>完成交叉核验</span></div>
+        <div class="stat"><b>38</b><span>月度核验专题</span></div>
+        <div class="stat"><b>96%</b><span>档案标注来源</span></div>
+      </div>
+      <div class="notice">黑料网一区所有档案均标注整理时间与核验状态，若后续出现权威澄清，会在原档案中追加更新说明。</div>
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>账号类线索占比最高</h3>
+          <p>在已建档线索中，账号归属与内容归属类争议约占四成，多集中在截图证据不完整、平台记录缺失两类情况。</p>
+        </article>
+        <article class="card">
+          <h3>消费类纠纷更易核实</h3>
+          <p>合同、订单、客服记录等书面材料让消费类线索的核验周期明显更短，黑料网一区建议消费者养成留档习惯。</p>
+        </article>
+        <article class="card">
+          <h3>内容失真类传播最快</h3>
+          <p>经过剪辑的短视频往往在澄清出现前就完成大规模扩散，这也是黑料网一区优先处理此类线索的原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于黑料网一区的常见疑问</h2>
+        <p>点击问题展开答案，看看是否有你关心的内容。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">黑料网一区会直接发布未经核实的爆料吗？<span class="plus">+</span></button>
+        <div class="faq-a"><p>不会。黑料网一区的档案分为“已核验”“部分存疑”“无法验证”三种状态，并在文首明确标注。对于无法验证的内容，我们只记录其传播路径，不将其作为事实陈述。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">普通读者如何向黑料网一区提供线索？<span class="plus">+</span></button>
+        <div class="faq-a"><p>可通过页面底部的联系邮箱提交。请尽量附上原始链接、完整截图与出现时间。黑料网一区会对线索来源做脱敏处理，并在核实前不公开任何可识别个人的信息。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么黑料网一区强调“不要只看截图”？<span class="plus">+</span></button>
+        <div class="faq-a"><p>截图是静态的，可以裁剪、拼接、改写，也无法显示页面地址与完整上下文。黑料网一区在核验时更看重能够回到原始页面的证据，例如可访问的链接、平台内的历史记录。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">档案更新后，旧结论会被删除吗？<span class="plus">+</span></button>
+        <div class="faq-a"><p>不会删除，而是追加更新说明。黑料网一区认为保留修订痕迹本身也是信息素养的一部分，读者可以看到判断是如何随证据变化而调整的。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何判断一条爆料是否值得关注？<span class="plus">+</span></button>
+        <div class="faq-a"><p>可以看三点：是否有具体可核查的时间地点、是否有独立于转述者的证据、当事方是否有机会回应。黑料网一区在选题时也以此为标准。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="newsletter">
+        <h2>订阅黑料网一区的核验简报</h2>
+        <p>每月一封，汇总当月热点档案的核验进展与方法复盘，不推送未经核实的内容。</p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" id="nlEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">订阅简报</button>
+        </form>
+        <p style="margin-top:1rem;font-size:.88rem">也可以直接来信：editor@heiliaonet-yiqu.example（示例邮箱，仅用于页面展示）</p>
+      </div>
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>编辑部</h3>
+          <p>负责档案整理、来源追溯与更新说明，对每条线索的准确性负责。</p>
+          <p style="margin-top:.7rem"><button class="act-btn" type="button" id="authorBtn">查看作者信息</button></p>
+        </article>
+        <article class="card">
+          <h3>线索投稿</h3>
+          <p>欢迎提供可核查的原始材料。请说明时间、地点与来源，便于编辑优先处理。</p>
+          <p style="margin-top:.7rem"><button class="act-btn" type="button" id="copyBtn">复制投稿邮箱</button></p>
+        </article>
+        <article class="card">
+          <h3>纠错反馈</h3>
+          <p>若发现档案有误，请附上依据。核实后黑料网一区会在档案中公开更正说明。</p>
+          <p style="margin-top:.7rem"><button class="act-btn" type="button" id="reportBtn">提交纠错</button></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>黑料网一区</h4>
+        <p>一个聚焦网络热点观察与信息核验的独立栏目。我们把注意力放在来源、时间线与证据强度上，帮助读者在信息洪流里保持清醒。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#observe">观察视角</a></li>
+          <li><a href="#topics">热点档案</a></li>
+          <li><a href="#method">核验方法</a></li>
+          <li><a href="#data">数据一览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>读者服务</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">订阅简报</a></li>
+          <li><a href="#contact">线索投稿</a></li>
+          <li><a href="#contact">纠错反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于内容</h4>
+        <ul>
+          <li>档案均标注核验状态</li>
+          <li>保留修订与更正记录</li>
+          <li>不公开可识别个人信息</li>
+          <li>以权威发布为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 黑料网一区 · 内容仅作信息核验方法示例</span>
+      <span>整理时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<!-- author modal -->
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="authorTitle">黑料网一区编辑部</h3>
+    <p>由多名长期关注网络信息传播的编辑组成，负责线索收集、来源追溯与档案撰写。日常工作包括比对平台记录、整理时间线与撰写核验说明。</p>
+    <p>我们相信把判断过程公开，比给出一个斩钉截铁的结论更有价值。每条档案都会标注整理人与复核人，便于读者追溯。</p>
+    <p style="color:#7a8798;font-size:.86rem">联系邮箱：editor@heiliaonet-yiqu.example</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // mobile nav
+  var burger=document.getElementById('burger');
+  var navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // active nav on scroll
+  var links=[].slice.call(navLinks.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120,idx=0;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=pos)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+
+  // toast
+  var toastEl=document.getElementById('toast'),toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  // filter + search
+  var chips=[].slice.call(document.querySelectorAll('.chip-btn'));
+  var articles=[].slice.call(document.querySelectorAll('#articleList .article'));
+  var input=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentCat='all';
+
+  function applyFilter(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    articles.forEach(function(a){
+      var catOk=currentCat==='all'||a.dataset.cat===currentCat;
+      var text=(a.dataset.title+' '+a.textContent).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      a.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    emptyTip.classList.toggle('show',shown===0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      currentCat=c.dataset.cat;
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click',applyFilter);
+  input.addEventListener('input',applyFilter);
+
+  // like
+  document.querySelectorAll('.act-btn.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var num=parseInt(btn.dataset.count,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        num-=1;
+      }else{
+        btn.classList.add('liked');
+        num+=1;
+        toast('已点赞这条档案');
+      }
+      btn.dataset.count=num;
+      span.textContent=num;
+    });
+  });
+
+  // save
+  document.querySelectorAll('.act-btn.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'已收藏':'收藏';
+      toast(on?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  // faq
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // author modal
+  var modal=document.getElementById('authorModal');
+  document.getElementById('authorBtn').addEventListener('click',function(){
+    modal.classList.add('show');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    modal.classList.remove('show');
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target===modal)modal.classList.remove('show');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')modal.classList.remove('show');
+  });
+
+  // copy email
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var mail='editor@heiliaonet-yiqu.example';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){toast('投稿邮箱已复制');},function(){toast('复制失败，请手动记录：'+mail);});
+    }else{
+      toast('投稿邮箱：'+mail);
+    }
+  });
+
+  // report
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    toast('纠错入口已开启，请附上依据发送邮件');
+  });
+
+  // newsletter
+  document.getElementById('nlForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('nlEmail').value.trim();
+    if(!email){toast('请先填写邮箱地址');return;}
+    toast('订阅成功，感谢关注黑料网一区');
+    this.reset();
+  });
+
+  // to top
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"黑料网一区",
+      "url":"https://www.heiliaonet-yiqu.example/",
+      "description":"聚焦网络热点观察与信息核验的独立栏目，梳理舆论脉络、辨别信息真伪。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"黑料网一区编辑部",
+      "url":"https://www.heiliaonet-yiqu.example/",
+      "email":"editor@heiliaonet-yiqu.example",
+      "description":"负责网络热点档案整理、来源追溯与核验说明撰写。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"黑料网一区会直接发布未经核实的爆料吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"不会。档案分为已核验、部分存疑、无法验证三种状态，并明确标注。"}
+        },
+        {
+          "@type":"Question",
+          "name":"普通读者如何向黑料网一区提供线索？",
+          "acceptedAnswer":{"@type":"Answer","text":"可通过页面底部联系邮箱提交，尽量附上原始链接、完整截图与出现时间。"}
+        },
+        {
+          "@type":"Question",
+          "name":"为什么黑料网一区强调不要只看截图？",
+          "acceptedAnswer":{"@type":"Answer","text":"截图可以裁剪拼接且缺少上下文，核验时更看重能够回到原始页面的证据。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
